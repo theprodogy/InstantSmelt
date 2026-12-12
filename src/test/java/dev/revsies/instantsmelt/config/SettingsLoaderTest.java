@@ -72,6 +72,9 @@ validate_warning: "x"
 
     @Test
     void brokenYamlThrows() throws Exception {
-        assertThrows(InvalidConfigurationException.class, () -> SettingsLoader.load("enabled: [", MESSAGES));
+        InvalidConfigurationException e = assertThrows(InvalidConfigurationException.class, () -> SettingsLoader.load("enabled: [", MESSAGES));
+        String message = String.valueOf(e.getMessage());
+        assertTrue(message.startsWith("config.yml line "), message);
+        assertFalse(message.contains("\n"), message);
     }
 }

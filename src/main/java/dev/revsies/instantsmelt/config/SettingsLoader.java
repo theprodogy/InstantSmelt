@@ -92,7 +92,7 @@ public final class SettingsLoader {
         try {
             cfg.loadFromString(text);
         } catch (InvalidConfigurationException e) {
-            throw new InvalidConfigurationException(name + ": " + e.getMessage(), e);
+            throw YamlError.wrap(name, e);
         }
         return cfg;
     }

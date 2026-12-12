@@ -72,6 +72,7 @@ public final class InstantSmelt extends JavaPlugin {
         try {
             return read(getDataFolder().toPath()).warnings();
         } catch (IOException | InvalidConfigurationException e) {
+            getLogger().log(Level.WARNING, "Validate could not read the config", e);
             return List.of(String.valueOf(e.getMessage()));
         }
     }
