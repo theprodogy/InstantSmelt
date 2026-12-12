@@ -4,6 +4,8 @@
 ![Platforms](https://img.shields.io/badge/Spigot%20%7C%20Paper%20%7C%20Purpur%20%7C%20Folia-supported-F7CF0D)
 ![Java](https://img.shields.io/badge/Java-21%2B-ED8B00)
 ![License](https://img.shields.io/badge/License-MIT-blue)
+[![bStats Servers](https://img.shields.io/bstats/servers/36015)](https://bstats.org/plugin/bukkit/InstantSmelt/36015)
+[![bStats Players](https://img.shields.io/bstats/players/36015)](https://bstats.org/plugin/bukkit/InstantSmelt/36015)
 
 A Spigot, Paper, Purpur and Folia plugin that removes the cooking wait in furnaces, smokers and blast furnaces, without changing anything else.
 
@@ -101,6 +103,10 @@ All text is in `messages.yml`, written in [MiniMessage](https://docs.advntr.dev/
 ### Metrics
 
 InstantSmelt sends anonymous usage stats to [bStats](https://bstats.org) (server count, versions, which jar and the main config values). Server owners can turn this off for every plugin in `plugins/bStats/config.yml`.
+
+Live numbers are on the [bStats page](https://bstats.org/plugin/bukkit/InstantSmelt/36015).
+
+[![bStats chart](https://bstats.org/signatures/bukkit/InstantSmelt.svg)](https://bstats.org/plugin/bukkit/InstantSmelt/36015)
 
 ## Building
 
