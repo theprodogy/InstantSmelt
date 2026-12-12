@@ -14,7 +14,7 @@ public final class ConfigUpdater {
     private static final Pattern KEY_LINE = Pattern.compile("^(\\s*)([A-Za-z0-9_-]+):(.*)$");
     private static final Pattern PLAIN = Pattern.compile("[A-Za-z0-9_.\\-/]+");
 
-    public record Result(String text, List<String> removedKeys, boolean changed) {
+    public record Result(String text, List<String> removedKeys, boolean changed, String oldVersion) {
         public Result {
             removedKeys = List.copyOf(removedKeys);
         }
@@ -80,7 +80,8 @@ public final class ConfigUpdater {
 
         String text = String.join("\n", out);
         boolean changed = !text.equals(user.replace("\r\n", "\n"));
-        return new Result(text, removed, changed);
+        String oldVersion = String.valueOf(userConfig.get("config_version", "unknown"));
+        return new Result(text, removed, changed, oldVersion);
     }
 
     private static String format(@Nullable Object value, String templateRaw) {
