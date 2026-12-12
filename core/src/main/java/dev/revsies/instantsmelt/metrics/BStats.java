@@ -9,7 +9,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 import dev.revsies.instantsmelt.config.Settings;
 
 public final class BStats {
-    private static final int SERVICE_ID = 0;
+    private static final int SERVICE_ID = 36015;
 
     private final Metrics metrics;
 

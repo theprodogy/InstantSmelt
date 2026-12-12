@@ -57,7 +57,7 @@ Requirements:
 ### Config
 
 ```yaml
-config_version: 1.3.0
+config_version: 1.3.1
 
 enabled: true
 # Ticks one item takes to cook (1 = instant, vanilla furnace is 200, minimum 1)
