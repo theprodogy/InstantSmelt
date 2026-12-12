@@ -1,21 +1,26 @@
 plugins {
     java
+    id("com.gradleup.shadow") version "9.6.1"
 }
 
 group = "dev.revsies"
-version = "1.0.1"
+version = "1.1.0"
 
 repositories {
     mavenCentral()
     maven {
-        name = "papermc"
-        url = uri("https://repo.papermc.io/repository/maven-public/")
+        name = "spigotmc"
+        url = uri("https://hub.spigotmc.org/nexus/content/repositories/snapshots/")
     }
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:1.21-R0.1-SNAPSHOT")
-    testImplementation("io.papermc.paper:paper-api:1.21-R0.1-SNAPSHOT")
+    compileOnly("org.spigotmc:spigot-api:1.21-R0.1-SNAPSHOT")
+    compileOnly("org.jetbrains:annotations:26.0.2")
+    implementation("net.kyori:adventure-text-minimessage:4.26.1")
+    implementation("net.kyori:adventure-text-serializer-legacy:4.26.1")
+
+    testImplementation("org.spigotmc:spigot-api:1.21-R0.1-SNAPSHOT")
     testImplementation(platform("org.junit:junit-bom:5.12.2"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
@@ -43,6 +48,15 @@ tasks {
         useJUnitPlatform()
     }
     jar {
+        enabled = false
+    }
+    shadowJar {
         archiveFileName.set("InstantSmelt-${project.version}.jar")
+        relocate("net.kyori", "dev.revsies.instantsmelt.libs.kyori")
+        exclude("META-INF/maven/**", "META-INF/versions/*/module-info.class", "module-info.class")
+        mergeServiceFiles()
+    }
+    assemble {
+        dependsOn(shadowJar)
     }
 }
