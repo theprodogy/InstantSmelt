@@ -9,7 +9,7 @@
 
 A Spigot, Paper, Purpur and Folia plugin that removes the cooking wait in furnaces, smokers and blast furnaces, without changing anything else.
 
-![InstantSmelt cooking 64 items in a furnace](docs/demo.gif)
+![InstantSmelt cooking 64 items in a furnace](docs/instantsmelt-demo.gif)
 
 ## Table of contents
 
