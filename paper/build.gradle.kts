@@ -14,6 +14,8 @@ tasks {
     shadowJar {
         archiveFileName.set("InstantSmelt-Paper-${project.version}.jar")
         destinationDirectory.set(rootProject.layout.buildDirectory.dir("libs"))
+        relocate("org.bstats", "dev.revsies.instantsmelt.libs.bstats")
+        exclude("META-INF/maven/**")
     }
     assemble {
         dependsOn(shadowJar)

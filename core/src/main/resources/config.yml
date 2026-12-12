@@ -5,6 +5,8 @@ enabled: true
 cook_time: 1
 # Shrink fuel burn time so one coal still smelts 8 items like vanilla
 keep_fuel_ratio: true
+# Fuel is never used up, one item in the fuel slot burns forever (Paper jar only)
+infinite_fuel: false
 
 # Which blocks cook instantly
 blocks:

@@ -11,6 +11,7 @@ final class SettingsLoaderTest {
 enabled: true
 cook_time: 1
 keep_fuel_ratio: true
+infinite_fuel: false
 blocks:
   furnace: true
   smoker: false
@@ -41,6 +42,7 @@ no_permission: "x"
         SettingsLoader.Result result = SettingsLoader.load(VALID_CONFIG, MESSAGES);
         assertTrue(result.warnings().isEmpty());
         assertEquals(1, result.settings().cookTime());
+        assertFalse(result.settings().infiniteFuel());
         assertTrue(result.settings().blocks().contains(FurnaceKind.FURNACE));
         assertTrue(result.settings().blocks().contains(FurnaceKind.BLAST_FURNACE));
         assertFalse(result.settings().blocks().contains(FurnaceKind.SMOKER));
@@ -70,6 +72,13 @@ no_permission: "x"
         assertTrue(result.warnings().get(0).contains("usage"));
         assertNotNull(result.settings().message("usage"));
         assertFalse(result.settings().message("usage").isEmpty());
+    }
+
+    @Test
+    void missingInfiniteFuelDefaultsToFalse() throws Exception {
+        SettingsLoader.Result result = SettingsLoader.load(VALID_CONFIG.replace("infinite_fuel: false\n", ""), MESSAGES);
+        assertFalse(result.settings().infiniteFuel());
+        assertEquals(1, result.warnings().size());
     }
 
     @Test

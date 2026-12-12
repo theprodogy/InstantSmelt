@@ -28,8 +28,9 @@ public final class SettingsLoader {
         YamlConfiguration messages = parse("messages.yml", messagesText);
         List<String> warnings = new ArrayList<>();
 
-        boolean enabled = bool(config, "enabled", warnings);
-        boolean keepFuelRatio = bool(config, "keep_fuel_ratio", warnings);
+        boolean enabled = bool(config, "enabled", true, warnings);
+        boolean keepFuelRatio = bool(config, "keep_fuel_ratio", true, warnings);
+        boolean infiniteFuel = bool(config, "infinite_fuel", false, warnings);
 
         int cookTime;
         if (!config.isInt("cook_time")) {
@@ -84,7 +85,7 @@ public final class SettingsLoader {
             texts.put(key, value);
         }
 
-        return new Result(new Settings(enabled, cookTime, keepFuelRatio, blocks, texts), warnings);
+        return new Result(new Settings(enabled, cookTime, keepFuelRatio, infiniteFuel, blocks, texts), warnings);
     }
 
     private static YamlConfiguration parse(String name, String text) throws InvalidConfigurationException {
@@ -97,10 +98,10 @@ public final class SettingsLoader {
         return cfg;
     }
 
-    private static boolean bool(YamlConfiguration c, String path, List<String> warnings) {
+    private static boolean bool(YamlConfiguration c, String path, boolean fallback, List<String> warnings) {
         if (!c.isBoolean(path)) {
-            warnings.add("config.yml: " + path + " must be true or false, using true");
-            return true;
+            warnings.add("config.yml: " + path + " must be true or false, using " + fallback);
+            return fallback;
         }
         return c.getBoolean(path);
     }

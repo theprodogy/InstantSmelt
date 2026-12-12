@@ -11,7 +11,7 @@ import dev.revsies.instantsmelt.config.Settings;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 
 final class MsgTest {
-    private static final Settings SETTINGS = new Settings(true, 1, true, Set.of(), Map.of(
+    private static final Settings SETTINGS = new Settings(true, 1, true, false, Set.of(), Map.of(
             "prefix", "<gray>[x]</gray> ",
             "reloaded", "<green>Reloaded in <white><ms></white> ms.",
             "money", "<#32CD32>5",

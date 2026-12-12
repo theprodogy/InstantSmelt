@@ -31,6 +31,7 @@ With items cooking 200 times faster, fuel would also last 200 times longer per i
 - Each item cooks in 1 tick in furnaces, smokers and blast furnaces
 - Items still come out one by one
 - Fuel keeps its vanilla value: one coal still smelts 8 items
+- Optional infinite fuel: one fuel item burns forever (Paper jar)
 - Toggle each block type, or set your own cook time in ticks
 - `/instantsmelt reload` applies every config change without a restart
 - `/instantsmelt validate` lists mistakes in your config
@@ -56,13 +57,15 @@ Requirements:
 ### Config
 
 ```yaml
-config_version: 1.2.0
+config_version: 1.3.0
 
 enabled: true
 # Ticks one item takes to cook (1 = instant, vanilla furnace is 200, minimum 1)
 cook_time: 1
 # Shrink fuel burn time so one coal still smelts 8 items like vanilla
 keep_fuel_ratio: true
+# Fuel is never used up, one item in the fuel slot burns forever (Paper jar only)
+infinite_fuel: false
 
 # Which blocks cook instantly
 blocks:
@@ -72,6 +75,8 @@ blocks:
 ```
 
 `cook_time` is in ticks (20 ticks = 1 second). Vanilla furnaces take 200, smokers and blast furnaces 100. `0` is not allowed because the furnace would never finish an item.
+
+`infinite_fuel` needs the Paper jar, because Spigot has no API to stop a furnace from using up its fuel. A furnace still needs one fuel item in the slot to light.
 
 All text is in `messages.yml`, written in [MiniMessage](https://docs.advntr.dev/minimessage/format.html). The Spigot jar ships its own copy of MiniMessage, so it works there too.
 
@@ -92,6 +97,10 @@ All text is in `messages.yml`, written in [MiniMessage](https://docs.advntr.dev/
 
 > [!IMPORTANT]
 > Updating the jar needs a server restart. Don't use `/reload` or PlugMan.
+
+### Metrics
+
+InstantSmelt sends anonymous usage stats to [bStats](https://bstats.org) (server count, versions, which jar and the main config values). Server owners can turn this off for every plugin in `plugins/bStats/config.yml`.
 
 ## Building
 
