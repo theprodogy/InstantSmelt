@@ -1,0 +1,13 @@
+config_version: ${version}
+
+enabled: true
+# Ticks one item takes to cook (1 = instant, vanilla furnace is 200, minimum 1)
+cook_time: 1
+# Shrink fuel burn time so one coal still smelts 8 items like vanilla
+keep_fuel_ratio: true
+
+# Which blocks cook instantly
+blocks:
+  furnace: true
+  smoker: true
+  blast_furnace: true

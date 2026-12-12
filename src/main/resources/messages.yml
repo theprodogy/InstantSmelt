@@ -1,0 +1,8 @@
+config_version: ${version}
+
+prefix: "<gray>[<gold>InstantSmelt</gold>]</gray> "
+reloaded: "<green>Reloaded in <white><ms></white> ms."
+reload_failed: "<red>Reload failed: <white><error></white>. Old settings kept."
+validate_ok: "<green>No problems found."
+validate_warning: "<yellow><warning>"
+usage: "<red>Usage: /instantsmelt \<reload|validate>"
