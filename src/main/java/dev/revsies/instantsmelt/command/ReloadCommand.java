@@ -1,11 +1,7 @@
 package dev.revsies.instantsmelt.command;
 
-import io.papermc.paper.command.brigadier.Commands;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
-import com.mojang.brigadier.Command;
-import com.mojang.brigadier.context.CommandContext;
-import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import org.bukkit.command.CommandSender;
+
 import dev.revsies.instantsmelt.InstantSmelt;
 import dev.revsies.instantsmelt.config.ReloadOutcome;
 import dev.revsies.instantsmelt.message.Msg;
@@ -18,14 +14,7 @@ public final class ReloadCommand {
         this.plugin = plugin;
     }
 
-    public LiteralArgumentBuilder<CommandSourceStack> node() {
-        return Commands.literal("reload")
-                .requires(src -> src.getSender().hasPermission("instantsmelt.reload"))
-                .executes(this::run);
-    }
-
-    private int run(CommandContext<CommandSourceStack> ctx) {
-        CommandSender sender = ctx.getSource().getSender();
+    public void run(CommandSender sender) {
         ReloadOutcome outcome = plugin.reloadAll();
         if (outcome.success()) {
             Msg.send(sender, plugin.settings(), "reloaded", Placeholder.unparsed("ms", Long.toString(outcome.millis())));
@@ -35,6 +24,5 @@ public final class ReloadCommand {
         } else {
             Msg.send(sender, plugin.settings(), "reload_failed", Placeholder.unparsed("error", outcome.error()));
         }
-        return Command.SINGLE_SUCCESS;
     }
 }

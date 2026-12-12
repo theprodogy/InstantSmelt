@@ -13,7 +13,7 @@ import java.util.HashMap;
 import java.util.Set;
 
 public final class SettingsLoader {
-    private static final List<String> MESSAGE_KEYS = List.of("prefix", "reloaded", "reload_failed", "validate_ok", "validate_warning", "usage");
+    private static final List<String> MESSAGE_KEYS = List.of("prefix", "reloaded", "reload_failed", "validate_ok", "validate_warning", "usage", "no_permission");
 
     public record Result(Settings settings, List<String> warnings) {
         public Result {

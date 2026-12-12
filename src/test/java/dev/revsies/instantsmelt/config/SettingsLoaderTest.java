@@ -23,6 +23,7 @@ reloaded: "x"
 reload_failed: "x"
 validate_ok: "x"
 validate_warning: "x"
+no_permission: "x"
 usage: "x"
 """;
 
@@ -32,6 +33,7 @@ reloaded: "x"
 reload_failed: "x"
 validate_ok: "x"
 validate_warning: "x"
+no_permission: "x"
 """;
 
     @Test

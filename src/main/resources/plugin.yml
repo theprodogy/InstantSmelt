@@ -2,9 +2,14 @@ name: InstantSmelt
 version: '${version}'
 main: dev.revsies.instantsmelt.InstantSmelt
 api-version: '1.21'
+folia-supported: true
 description: Furnaces, smokers and blast furnaces cook every item instantly.
 author: revsies
 website: https://github.com/theprodogy/InstantSmelt
+commands:
+  instantsmelt:
+    description: InstantSmelt admin commands.
+    usage: /instantsmelt <reload|validate>
 permissions:
   instantsmelt.admin:
     description: Grants every InstantSmelt permission.

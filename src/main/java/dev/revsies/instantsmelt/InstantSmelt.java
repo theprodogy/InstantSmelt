@@ -7,12 +7,11 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.logging.Level;
 import java.util.function.Supplier;
 
-import com.mojang.brigadier.tree.LiteralCommandNode;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
-import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
+import org.bukkit.command.PluginCommand;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.Nullable;
@@ -40,8 +39,10 @@ public final class InstantSmelt extends JavaPlugin {
         Supplier<Settings> settings = this::settings;
         getServer().getPluginManager().registerEvents(new InstantCookListener(settings), this);
         getServer().getPluginManager().registerEvents(new FuelRatioListener(settings), this);
-        LiteralCommandNode<CommandSourceStack> node = InstantSmeltCommand.create(this);
-        getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> event.registrar().register(node, "InstantSmelt admin commands"));
+        PluginCommand command = Objects.requireNonNull(getCommand("instantsmelt"), "instantsmelt command missing from plugin.yml");
+        InstantSmeltCommand executor = new InstantSmeltCommand(this);
+        command.setExecutor(executor);
+        command.setTabCompleter(executor);
     }
 
     public Settings settings() {
