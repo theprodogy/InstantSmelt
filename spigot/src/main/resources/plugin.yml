@@ -1,0 +1,24 @@
+name: InstantSmelt
+version: '${version}'
+main: dev.revsies.instantsmelt.spigot.InstantSmelt
+api-version: '1.21'
+description: Furnaces, smokers and blast furnaces cook every item instantly.
+author: revsies
+website: https://github.com/theprodogy/InstantSmelt
+commands:
+  instantsmelt:
+    description: InstantSmelt admin commands.
+    usage: /instantsmelt <reload|validate>
+permissions:
+  instantsmelt.admin:
+    description: Grants every InstantSmelt permission.
+    default: op
+    children:
+      instantsmelt.reload: true
+      instantsmelt.validate: true
+  instantsmelt.reload:
+    description: Allows /instantsmelt reload.
+    default: op
+  instantsmelt.validate:
+    description: Allows /instantsmelt validate.
+    default: op

@@ -22,7 +22,7 @@ assignees: ''
 
 ## Environment
 
-- Plugin jar: <!-- e.g. InstantSmelt-1.1.0.jar -->
+- Plugin jar: <!-- e.g. InstantSmelt-Paper-1.2.0.jar -->
 - Server software and version: <!-- e.g. Paper 1.21.11 build 120 -->
 - Java version:
 - Other plugins that touch furnaces or hoppers:

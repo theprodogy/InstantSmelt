@@ -39,7 +39,9 @@ With items cooking 200 times faster, fuel would also last 200 times longer per i
 
 ## Installation
 
-1. Download `InstantSmelt-<version>.jar` from Modrinth or the [GitHub releases](https://github.com/theprodogy/InstantSmelt/releases).
+1. Download the jar for your server from Modrinth or the [GitHub releases](https://github.com/theprodogy/InstantSmelt/releases):
+   - `InstantSmelt-Paper-<version>.jar` for Paper, Purpur, Folia and their forks such as Leaf
+   - `InstantSmelt-Spigot-<version>.jar` for Spigot and Bukkit
 2. Put it in your server's `plugins` folder.
 3. Restart the server. `plugins/InstantSmelt/config.yml` and `messages.yml` are created.
 
@@ -54,7 +56,7 @@ Requirements:
 ### Config
 
 ```yaml
-config_version: 1.1.0
+config_version: 1.2.0
 
 enabled: true
 # Ticks one item takes to cook (1 = instant, vanilla furnace is 200, minimum 1)
@@ -71,7 +73,7 @@ blocks:
 
 `cook_time` is in ticks (20 ticks = 1 second). Vanilla furnaces take 200, smokers and blast furnaces 100. `0` is not allowed because the furnace would never finish an item.
 
-All text is in `messages.yml`, written in [MiniMessage](https://docs.advntr.dev/minimessage/format.html). It works on Spigot too: the plugin ships its own copy of MiniMessage.
+All text is in `messages.yml`, written in [MiniMessage](https://docs.advntr.dev/minimessage/format.html). The Spigot jar ships its own copy of MiniMessage, so it works there too.
 
 ### Commands
 
@@ -95,13 +97,15 @@ All text is in `messages.yml`, written in [MiniMessage](https://docs.advntr.dev/
 
 You need JDK 21 or newer.
 
+The project has three modules: `core` holds the shared smelting and config code (plain Bukkit API), `paper` is the Paper plugin (`paper-plugin.yml`, Brigadier commands, Folia), and `spigot` is the plain `plugin.yml` build for Spigot and Bukkit.
+
 ```sh
 git clone https://github.com/theprodogy/InstantSmelt.git
 cd InstantSmelt
 ./gradlew build
 ```
 
-The jar is written to `build/libs/InstantSmelt-<version>.jar`. The build fails on any compiler warning, and runs the unit tests.
+Both jars are written to `build/libs`: `InstantSmelt-Paper-<version>.jar` and `InstantSmelt-Spigot-<version>.jar`. The build fails on any compiler warning, and runs the unit tests.
 
 ## Contributing
 
