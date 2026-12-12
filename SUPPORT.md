@@ -2,7 +2,7 @@
 
 ## Before asking
 
-1. Check that your server runs Paper or a Paper fork for Minecraft 1.21 to 26.4. Spigot and Folia are not supported.
+1. Check that your server runs Bukkit, Spigot, Paper, Purpur, Folia or a fork of them for Minecraft 1.21 to 26.4.
 2. Check your Java version: 21 or newer.
 3. Run `/instantsmelt validate` and fix what it reports.
 4. Look through [existing issues](https://github.com/theprodogy/InstantSmelt/issues?q=is%3Aissue), open or closed.

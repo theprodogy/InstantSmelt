@@ -38,7 +38,7 @@ Every pull request has to meet these, or the build fails or the review will ask 
 - **Zero warnings.** The build runs `-Xlint:all -Werror`. Check with `./gradlew clean build --warning-mode all`.
 - **No comments** in code or build scripts. Class and method names have to explain the code. Config files (`.yml`) may have comments.
 - **One package per feature, one class per job.** A listener, a command node and a calculation each get their own `.java` file.
-- **Compile low.** The build compiles against the Paper 1.21 API. Don't use API that only newer versions have without a runtime check.
+- **Compile low.** The build compiles against the Spigot 1.21 API, so it runs on Bukkit, Spigot, Paper, Purpur and Folia. Use only Bukkit API, never Paper-only API. Don't use API that only newer versions have without a runtime check.
 - **Hot reload.** Every config value has to apply on `/instantsmelt reload`.
 
 ## Pull requests

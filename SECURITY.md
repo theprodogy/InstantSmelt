@@ -6,7 +6,8 @@ Only the latest release gets fixes.
 
 | Plugin version | Supported |
 |---|---|
-| 1.0.x | Yes |
+| 1.1.x | Yes |
+| 1.0.x | No |
 
 ## Reporting a vulnerability
 
@@ -22,4 +23,4 @@ You'll get a reply within 7 days. Once the problem is confirmed, a fix ships in 
 
 ## Scope
 
-This is a server plugin with no network code and no player data. It changes furnace cook time and fuel burn time, and reads and writes its own `config.yml` and `messages.yml`. Problems in Paper, its forks or other plugins should go to those projects.
+This is a server plugin with no network code and no player data. It changes furnace cook time and fuel burn time, and reads and writes its own `config.yml` and `messages.yml`. Problems in the server software or other plugins should go to those projects.

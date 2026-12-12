@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-12
+
+### Added
+
+- Support for Bukkit, Spigot, Purpur and Folia next to Paper.
+- `no_permission` message in `messages.yml`.
+
+### Changed
+
+- Commands are registered through `plugin.yml`, so they work on every platform.
+- MiniMessage is bundled in the jar.
+
 ## [1.0.1] - 2026-12-12
 
 ### Added
@@ -16,5 +28,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `/instantsmelt reload` and `/instantsmelt validate`.
 - `config.yml` and `messages.yml` update themselves on new versions, keeping your values and comments.
 
-[Unreleased]: https://github.com/theprodogy/InstantSmelt/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/theprodogy/InstantSmelt/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/theprodogy/InstantSmelt/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/theprodogy/InstantSmelt/releases/tag/v1.0.1

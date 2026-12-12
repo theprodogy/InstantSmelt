@@ -1,11 +1,11 @@
 # InstantSmelt
 
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.21%20to%2026.4-62B47A)
-![Paper](https://img.shields.io/badge/Paper-and%20forks-F7CF0D)
+![Platforms](https://img.shields.io/badge/Spigot%20%7C%20Paper%20%7C%20Purpur%20%7C%20Folia-supported-F7CF0D)
 ![Java](https://img.shields.io/badge/Java-21%2B-ED8B00)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 
-A Paper plugin that removes the cooking wait in furnaces, smokers and blast furnaces, without changing anything else.
+A Spigot, Paper, Purpur and Folia plugin that removes the cooking wait in furnaces, smokers and blast furnaces, without changing anything else.
 
 ## Table of contents
 
@@ -22,7 +22,7 @@ A Paper plugin that removes the cooking wait in furnaces, smokers and blast furn
 
 Waiting 10 seconds per item at a furnace is slow, and on servers where players smelt a lot it is mostly dead time. InstantSmelt cuts the cook time of every item to a single tick.
 
-Items still cook one at a time. A full stack of 64 takes about 3 seconds instead of over 10 minutes, so you can watch it fill up, but there is no wait between items. The plugin only changes the cook time Paper hands to the furnace, so hoppers, XP, the recipe book and other plugins keep working like vanilla.
+Items still cook one at a time. A full stack of 64 takes about 3 seconds instead of over 10 minutes, so you can watch it fill up, but there is no wait between items. The plugin only changes the cook time the server hands to the furnace, so hoppers, XP, the recipe book and other plugins keep working like vanilla.
 
 With items cooking 200 times faster, fuel would also last 200 times longer per item. To keep the game balanced, InstantSmelt shrinks the fuel burn time by the same amount, so one coal still smelts 8 items. You can turn this off.
 
@@ -45,19 +45,16 @@ With items cooking 200 times faster, fuel would also last 200 times longer per i
 
 Requirements:
 
-- Paper, or a Paper fork such as Purpur or Leaf
+- Bukkit, Spigot, Paper, Purpur, Folia, or a fork of them such as Leaf
 - Minecraft 1.21 to 26.4
 - Java 21 or newer (26.x servers need Java 25 anyway)
-
-> [!NOTE]
-> Folia and Spigot are not supported.
 
 ## Usage
 
 ### Config
 
 ```yaml
-config_version: 1.0.1
+config_version: 1.1.0
 
 enabled: true
 # Ticks one item takes to cook (1 = instant, vanilla furnace is 200, minimum 1)
@@ -74,7 +71,7 @@ blocks:
 
 `cook_time` is in ticks (20 ticks = 1 second). Vanilla furnaces take 200, smokers and blast furnaces 100. `0` is not allowed because the furnace would never finish an item.
 
-All text is in `messages.yml`, written in [MiniMessage](https://docs.advntr.dev/minimessage/format.html).
+All text is in `messages.yml`, written in [MiniMessage](https://docs.advntr.dev/minimessage/format.html). It works on Spigot too: the plugin ships its own copy of MiniMessage.
 
 ### Commands
 
