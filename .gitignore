@@ -1,0 +1,14 @@
+build/
+.gradle/
+.idea/
+*.iml
+*.class
+*.log
+*.tmp
+
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+*.zip
+
+run/
+decompiled/
