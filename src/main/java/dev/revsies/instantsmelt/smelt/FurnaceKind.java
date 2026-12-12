@@ -1,7 +1,7 @@
 package dev.revsies.instantsmelt.smelt;
 
 import org.bukkit.Material;
-import java.util.Optional;
+import org.jetbrains.annotations.Nullable;
 
 public enum FurnaceKind {
     FURNACE("furnace", 200),
@@ -24,12 +24,10 @@ public enum FurnaceKind {
         return vanillaCookTime;
     }
 
-    public static Optional<FurnaceKind> of(Material material) {
-        return switch (material) {
-            case FURNACE -> Optional.of(FURNACE);
-            case SMOKER -> Optional.of(SMOKER);
-            case BLAST_FURNACE -> Optional.of(BLAST_FURNACE);
-            default -> Optional.empty();
-        };
+    public static @Nullable FurnaceKind of(Material material) {
+        if (material == Material.FURNACE) return FURNACE;
+        if (material == Material.SMOKER) return SMOKER;
+        if (material == Material.BLAST_FURNACE) return BLAST_FURNACE;
+        return null;
     }
 }

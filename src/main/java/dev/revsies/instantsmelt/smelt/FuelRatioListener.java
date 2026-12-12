@@ -18,6 +18,8 @@ public final class FuelRatioListener implements Listener {
     public void onBurn(FurnaceBurnEvent event) {
         Settings s = settings.get();
         if (!s.keepFuelRatio()) return;
-        FurnaceKind.of(event.getBlock().getType()).filter(s::appliesTo).ifPresent(kind -> event.setBurnTime(FuelScale.scale(event.getBurnTime(), s.cookTime(), kind.vanillaCookTime())));
+        FurnaceKind kind = FurnaceKind.of(event.getBlock().getType());
+        if (kind == null || !s.appliesTo(kind)) return;
+        event.setBurnTime(FuelScale.scale(event.getBurnTime(), s.cookTime(), kind.vanillaCookTime()));
     }
 }

@@ -17,6 +17,8 @@ public final class InstantCookListener implements Listener {
     @EventHandler(priority = EventPriority.HIGH)
     public void onStartSmelt(FurnaceStartSmeltEvent event) {
         Settings s = settings.get();
-        FurnaceKind.of(event.getBlock().getType()).filter(s::appliesTo).ifPresent(kind -> event.setTotalCookTime(s.cookTime()));
+        FurnaceKind kind = FurnaceKind.of(event.getBlock().getType());
+        if (kind == null || !s.appliesTo(kind)) return;
+        event.setTotalCookTime(s.cookTime());
     }
 }
